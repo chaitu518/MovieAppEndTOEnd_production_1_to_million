@@ -1,0 +1,32 @@
+I will be creating a new project that focuses on developing a web application for movie booking.
+now I give requirements for the project:
+1. User Registration and Authentication:
+    - user should be able to register with their email and password.
+    - user should be able to log in and log out securely.
+    - user will get jwt token upon successful login for session management.
+2. Movie Listings:
+    - The application should display a list of currently available movies.
+    - Each movie listing should include details such as title, genre, duration, and showtimes
+3. Movie Booking:
+    - Users should be able to select a movie and choose a showtime.
+    - Users should be able to select the number of tickets they want to book.
+    - The application should check for seat availability before confirming the booking.
+4. Payment Integration:
+    - The application should integrate with a payment gateway to process payments securely.
+5. Booking Confirmation:
+    - After successful payment, users should receive a booking confirmation with details of their booking.
+Models to create:
+1. User Model:
+    - Fields: id, name, email, password (hashed), created_at, updated_at
+2. Movie Model:
+    - Fields: id, title, genre, duration, showtimes (array of datetime), created_at, updated_at
+3. Booking Model:
+    - Fields: id, user_id (foreign key), movie_id (foreign key), showtime (datetime), number_of_tickets, total_price, created_at, updated_at
+4. city Model:
+    - Fields: id, name, state, country, created_at, updated_at
+5. Theater Model:
+    - Fields: id, name, city_id (foreign key), total_seats, available_seats, created_at, updated_at
+6. show Model:
+    - Fields: id, theater_id (foreign key), movie_id (foreign key), showtime (datetime), created_at, updated_at
+7. Seat Model:
+    - Fields: id, show_id (foreign key), seat_number, is_booked (boolean), created_at, updated_at
